@@ -232,9 +232,12 @@ To run backend (from root folder of repository):
 | -------------- | :--------------------------------------------: | :------------ |
 | SUI_LOG_LEVEL  | `"debug"` \| `"info"` \| `"warn"` \| `"error"` | `"info"`      |
 | SUI_DEBUG      |                   `boolean`                    | `false`       |
+| SUI_NO_CORE    |                   `boolean`                    | `false`       |
 | SUI_BIN_FOLDER |                    `string`                    | `"bin"`       |
 | SUI_DB_FOLDER  |                    `string`                    | `"db"`        |
 | SINGBOX_API    |                    `string`                    | -             |
+
+`SUI_NO_CORE=true`: panel and sub only; no sing-box (same as `SUI_DEBUG` for env). Restart without it to run sing-box again.
 
 </details>
 

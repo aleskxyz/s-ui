@@ -6,6 +6,7 @@ import (
 	"sync"
 	"time"
 
+	uiconfig "github.com/alireza0/s-ui/config"
 	"github.com/alireza0/s-ui/core"
 	"github.com/alireza0/s-ui/database"
 	"github.com/alireza0/s-ui/database/model"
@@ -87,6 +88,9 @@ func (s *ConfigService) GetConfig(data string) (*[]byte, error) {
 }
 
 func (s *ConfigService) StartCore() error {
+	if uiconfig.SkipCore() {
+		return nil
+	}
 	if corePtr.IsRunning() {
 		return nil
 	}
@@ -126,6 +130,9 @@ func (s *ConfigService) StartCore() error {
 }
 
 func (s *ConfigService) RestartCore() error {
+	if uiconfig.SkipCore() {
+		return nil
+	}
 	err := s.StopCore()
 	if err != nil {
 		return err
@@ -134,6 +141,9 @@ func (s *ConfigService) RestartCore() error {
 }
 
 func (s *ConfigService) restartCoreWithConfig(config json.RawMessage) error {
+	if uiconfig.SkipCore() {
+		return nil
+	}
 	startCoreMu.Lock()
 	if startCoreInProgress {
 		startCoreMu.Unlock()
