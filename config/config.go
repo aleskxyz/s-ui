@@ -47,6 +47,10 @@ func IsDebug() bool {
 	return os.Getenv("SUI_DEBUG") == "true"
 }
 
+func SkipCore() bool {
+	return os.Getenv("SUI_NO_CORE") == "true"
+}
+
 func GetDBFolderPath() string {
 	dbFolderPath := os.Getenv("SUI_DB_FOLDER")
 	if dbFolderPath == "" {

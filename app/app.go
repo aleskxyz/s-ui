@@ -79,9 +79,13 @@ func (a *APP) Start() error {
 		return err
 	}
 
-	err = a.configService.StartCore()
-	if err != nil {
-		logger.Error(err)
+	if config.SkipCore() {
+		logger.Info("sing-box core not started (SUI_NO_CORE=true)")
+	} else {
+		err = a.configService.StartCore()
+		if err != nil {
+			logger.Error(err)
+		}
 	}
 
 	return nil
